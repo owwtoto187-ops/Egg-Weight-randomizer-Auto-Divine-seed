@@ -1,0 +1,58 @@
+--[[ 
+Grow a Garden Script
+Features:
+1. Auto-randomize Egg
+2. Auto-randomize Pet Kilogram
+3. Auto-get Divine Seed Pack
+Note: Use responsibly! This is for learning purposes only.
+]]
+
+-- SETTINGS
+local AUTO_RANDOMIZE_EGG = true
+local AUTO_RANDOMIZE_PET_WEIGHT = true
+local AUTO_GET_DIVINE_SEED = true
+
+-- SERVICES
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- REMOTE/EVENT REFERENCES (PLACEHOLDER - change based on actual game)
+local EggRandomizerEvent = ReplicatedStorage:WaitForChild("EggRandomizer")
+local PetWeightEvent = ReplicatedStorage:WaitForChild("PetWeightRandomizer")
+local DivineSeedEvent = ReplicatedStorage:WaitForChild("DivineSeedCollector")
+
+-- FUNCTIONS
+local function randomizeEgg()
+    while AUTO_RANDOMIZE_EGG do
+        EggRandomizerEvent:FireServer()
+        wait(1) -- adjust delay
+    end
+end
+
+local function randomizePetWeight()
+    while AUTO_RANDOMIZE_PET_WEIGHT do
+        PetWeightEvent:FireServer()
+        wait(1)
+    end
+end
+
+local function getDivineSeed()
+    while AUTO_GET_DIVINE_SEED do
+        DivineSeedEvent:FireServer()
+        wait(1)
+    end
+end
+
+-- RUNNING
+if AUTO_RANDOMIZE_EGG then
+    task.spawn(randomizeEgg)
+end
+
+if AUTO_RANDOMIZE_PET_WEIGHT then
+    task.spawn(randomizePetWeight)
+end
+
+if AUTO_GET_DIVINE_SEED then
+    task.spawn(getDivineSeed)
+end
